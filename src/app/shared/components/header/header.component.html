@@ -1,0 +1,14 @@
+<header class="site-header">
+  <a class="brand" routerLink="/" aria-label="NebulaTech Market inicio">
+    <span class="brand__logo">NT</span>
+    <span class="brand__name">NebulaTech Market</span>
+  </a>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <a routerLink="/" routerLinkActive="nav__link--active" [routerLinkActiveOptions]="{ exact: true }">
+      Inicio
+    </a>
+    <a routerLink="/products" routerLinkActive="nav__link--active">Productos</a>
+    <a routerLink="/contact" routerLinkActive="nav__link--active">Contacto</a>
+  </nav>
+</header>

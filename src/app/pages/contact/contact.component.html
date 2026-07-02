@@ -1,0 +1,61 @@
+<section class="page-hero page-hero--compact">
+  <p class="eyebrow">Contacto</p>
+  <h1>Hablemos de tu próximo setup</h1>
+  <p>Te asesoramos para elegir equipo de acuerdo con tu presupuesto, espacio y tipo de contenido.</p>
+</section>
+
+<section class="contact-layout">
+  <div class="contact-info">
+    <h2>NebulaTech Market</h2>
+    <dl>
+      <div>
+        <dt>Teléfono</dt>
+        <dd>477 908 23 23</dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd>contacto&#64;nebulatechmarket.com</dd>
+      </div>
+      <div>
+        <dt>Dirección</dt>
+        <dd>Av. Innovación 420, León, Guanajuato</dd>
+      </div>
+      <div>
+        <dt>Horario</dt>
+        <dd>Lunes a viernes, 9:00 a 18:00</dd>
+      </div>
+    </dl>
+  </div>
+
+  <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="submit()" novalidate>
+    <label class="field">
+      <span>Nombre</span>
+      <input type="text" formControlName="name" placeholder="Tu nombre completo" />
+      @if (contactForm.controls.name.touched && contactForm.controls.name.invalid) {
+        <small>Escribe al menos 3 caracteres.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Correo</span>
+      <input type="email" formControlName="email" placeholder="correo@ejemplo.com" />
+      @if (contactForm.controls.email.touched && contactForm.controls.email.invalid) {
+        <small>Ingresa un correo válido.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Mensaje</span>
+      <textarea formControlName="message" rows="6" placeholder="Cuéntanos qué necesitas"></textarea>
+      @if (contactForm.controls.message.touched && contactForm.controls.message.invalid) {
+        <small>El mensaje debe tener al menos 10 caracteres.</small>
+      }
+    </label>
+
+    <button class="btn btn--primary" type="submit">Enviar mensaje</button>
+
+    @if (formSent()) {
+      <p class="form-success">Mensaje preparado correctamente.</p>
+    }
+  </form>
+</section>

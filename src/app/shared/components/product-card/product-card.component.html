@@ -1,0 +1,21 @@
+<article class="product-card">
+  <div class="product-card__media">
+    <img
+      [src]="product().imageUrl || fallbackImage"
+      [alt]="product().name"
+      loading="lazy"
+      (error)="handleImageError($event)"
+    />
+    <span class="badge">{{ product().categoryName }}</span>
+  </div>
+
+  <div class="product-card__body">
+    <p class="product-card__category">{{ product().categoryName }}</p>
+    <h3>{{ product().name }}</h3>
+    <p>{{ shortDescription() }}</p>
+  </div>
+
+  <div class="product-card__footer">
+    <strong>{{ product().price | currency: 'MXN' : 'symbol-narrow' : '1.2-2' }}</strong>
+  </div>
+</article>

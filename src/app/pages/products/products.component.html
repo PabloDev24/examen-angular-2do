@@ -1,0 +1,49 @@
+<section class="page-hero page-hero--compact">
+  <p class="eyebrow">Catálogo</p>
+  <h1>Galería de productos</h1>
+  <p>Busca periféricos, accesorios de streaming y hardware por nombre, descripción o categoría.</p>
+</section>
+
+<section class="filters-panel">
+  <label class="field">
+    <span>Buscar</span>
+    <input
+      type="search"
+      placeholder="Ej. teclado, micrófono, captura..."
+      [value]="searchTerm()"
+      (input)="updateSearchTerm($event)"
+    />
+  </label>
+
+  <label class="field">
+    <span>Categoría</span>
+    <select [value]="selectedCategoryId() ?? ''" (change)="updateCategory($event)">
+      <option value="">Todas las categorías</option>
+      @for (category of categories(); track category.id) {
+        <option [value]="category.id">{{ category.name }}</option>
+      }
+    </select>
+  </label>
+
+  <button class="btn btn--secondary" type="button" (click)="clearFilters()">Limpiar</button>
+</section>
+
+<section class="section section--products">
+  <div class="results-summary">
+    <strong>{{ filteredProducts().length }}</strong>
+    <span>productos encontrados</span>
+  </div>
+
+  @if (filteredProducts().length > 0) {
+    <div class="product-grid">
+      @for (product of filteredProducts(); track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <h2>No encontramos productos</h2>
+      <p>Ajusta tu búsqueda o revisa que la API esté respondiendo.</p>
+    </div>
+  }
+</section>

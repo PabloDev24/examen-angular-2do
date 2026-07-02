@@ -1,0 +1,76 @@
+<section class="hero">
+  <div class="hero__content">
+    <p class="eyebrow">Gaming premium y creación de contenido</p>
+    <h1>NebulaTech Market</h1>
+    <p>
+      Comercializamos periféricos de alto rendimiento, accesorios para streaming y hardware
+      confiable para estudiantes, gamers y creadores que quieren armar un setup profesional.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" routerLink="/products">Ver productos</a>
+      <a class="btn btn--ghost" routerLink="/contact">Cotizar un setup</a>
+    </div>
+  </div>
+</section>
+
+<section class="section intro-section">
+  <div class="section__heading">
+    <p class="eyebrow">Nuestra empresa</p>
+    <h2>Tecnología seleccionada para setups que se usan todos los días.</h2>
+  </div>
+  <p>
+    NebulaTech Market es una comercializadora enfocada en equipos para videojuegos, streaming,
+    productividad y creación multimedia. Seleccionamos productos por desempeño, garantía y
+    experiencia real de uso para que cada compra tenga sentido.
+  </p>
+</section>
+
+<section class="value-grid">
+  <article>
+    <span>Misión</span>
+    <h2>Impulsar mejores experiencias digitales</h2>
+    <p>
+      Acercar tecnología gaming y creativa de calidad con asesoría clara, precios competitivos y un
+      catálogo fácil de explorar.
+    </p>
+  </article>
+  <article>
+    <span>Visión</span>
+    <h2>Ser referente universitario en comercio electrónico de tecnología</h2>
+    <p>
+      Consolidarnos como una tienda confiable para creadores emergentes, estudiantes y gamers que
+      buscan rendimiento sin complicaciones.
+    </p>
+  </article>
+</section>
+
+<section class="section">
+  <div class="section__heading section__heading--row">
+    <div>
+      <p class="eyebrow">Destacados</p>
+      <h2>Productos recomendados</h2>
+    </div>
+    <a class="text-link" routerLink="/products">Explorar galería</a>
+  </div>
+
+  @if (featuredProducts().length > 0) {
+    <div class="product-grid product-grid--featured">
+      @for (product of featuredProducts(); track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <h3>Conecta la API para ver productos destacados</h3>
+      <p>El frontend espera información desde http://localhost:5273/api/products.</p>
+    </div>
+  }
+</section>
+
+<section class="cta-band">
+  <div>
+    <p class="eyebrow">Listo para mejorar tu setup</p>
+    <h2>Encuentra periféricos, audio y accesorios para jugar, grabar y transmitir.</h2>
+  </div>
+  <a class="btn btn--primary" routerLink="/products">Comprar ahora</a>
+</section>
